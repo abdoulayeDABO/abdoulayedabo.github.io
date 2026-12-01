@@ -11,12 +11,11 @@
     <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Params.name }} — {{ T "portfolio" }}{{ else }}{{ .Title }} — {{ .Site.Params.name }}{{ end }}">
     <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
     <meta name="theme-color" id="theme-color" content="#ffffff">
+    <link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ "css/fonts.css" | relURL }}?v={{ now.Unix }}">
     <link rel="stylesheet" href="{{ "css/hamburgers.min.css" | relURL }}">
     <link rel="stylesheet" href="{{ "css/style.css" | relURL }}?v={{ now.Unix }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..900;1,400..900&family=Vollkorn+SC:wght@400;600;700&family=Inter:wght@400..700&display=swap">
     {{ if .Site.Params.favicon }}<link rel="icon" type="image/png" href="{{ .Site.Params.favicon }}">{{ end }}
   </head>
 
@@ -41,7 +40,7 @@
               <a class="page-link{{ if .IsHome }} active{{ end }}" href="{{ $homeURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ T "nav_home" }}</a>
               <a class="page-link{{ if eq $current $aboutURL }} active{{ end }}" href="{{ $aboutURL }}"{{ if eq $current $aboutURL }} aria-current="page"{{ end }}>{{ T "education_path" }}</a>
               <a class="page-link{{ if eq $current $projectsURL }} active{{ end }}" href="{{ $projectsURL }}"{{ if eq $current $projectsURL }} aria-current="page"{{ end }}>{{ T "nav_projects" }}</a>
-              <a class="page-link{{ if eq $current $ressourcesURL }} active{{ end }}" href="{{ $ressourcesURL }}"{{ if eq $current $ressourcesURL }} aria-current="page"{{ end }}>{{ T "nav_resources" }}</a>
+              {{/* <a class="page-link{{ if eq $current $ressourcesURL }} active{{ end }}" href="{{ $ressourcesURL }}"{{ if eq $current $ressourcesURL }} aria-current="page"{{ end }}>{{ T "nav_resources" }}</a> */}}
             </nav>
             <div class="site-actions">
               {{ range .Translations }}

@@ -9,6 +9,11 @@
     <div class="intro-text">
       <h1 class="home-greeting">{{ T "home_greeting" }} {{ .Site.Params.name }}.</h1>
       <p class="intro-tagline">{{ .Site.Params.tagline }}</p>
+      <div class="internship-banner">
+        <span class="internship-banner-text">
+          <span>{{ T "internship_banner" }}</span>
+        </span>
+      </div>
       <div class="home-copy">
         {{ if $isEnglish }}
         <p>{{ hugo.Data.bio.paragraph1_en }}</p>
@@ -20,8 +25,8 @@
         <a href="mailto:{{ .Site.Params.email }}"><i class="fas fa-envelope" aria-hidden="true"></i><span>{{ T "email" }}</span></a>
         {{ if .Site.Params.github }}<a href="{{ .Site.Params.github }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>{{ T "github" }}</span></a>{{ end }}
         {{ if .Site.Params.linkedin }}<a href="{{ .Site.Params.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>{{ T "linkedin" }}</span></a>{{ end }}
-        {{ if .Site.Params.scholar }}<a href="{{ .Site.Params.scholar }}" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>{{ T "google_scholar" }}</span></a>{{ end }}
         {{ if .Site.Params.cv }}<a href="{{ .Site.Params.cv | relURL }}"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>{{ T "cv" }}</span></a>{{ end }}
+        {{ if .Site.Params.scholar }}<a href="{{ .Site.Params.scholar }}" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>{{ T "google_scholar" }}</span></a>{{ end }}
       </div>
     </div>
   </section>
@@ -41,7 +46,7 @@
             {{ end }}
             <div class="project-row">
               <span class="project-row-title">
-                <a href="{{ with .url }}{{ . }}{{ else }}{{ relLangURL "/projects/" }}{{ end }}" target="_blank" rel="noopener">{{ $name }}</a>
+                <a href="{{ with .url }}{{ . }}{{ else }}{{ relLangURL "/projects/" }}{{ end }}" target="_blank" rel="noopener">{{ $name }}{{ partial "icon.html" (dict "name" "external-link") }}</a>
               </span>
               <span class="project-row-desc">{{ $description }}</span>
             </div>
@@ -66,7 +71,7 @@
         {{ end }}
         <article class="now-item">
           <h3 class="now-item-title">
-            <a href="{{ .url }}" target="_blank" rel="noopener">{{ $name }}</a>
+            <a href="{{ .url }}" target="_blank" rel="noopener">{{ $name }}{{ partial "icon.html" (dict "name" "external-link") }}</a>
           </h3>
           <p class="now-item-desc">{{ $description }}</p>
         </article>

@@ -4,9 +4,9 @@
   <div class="page-intro">{{ .Content }}</div>
 
   {{ $groups := slice
-    (dict "key" "ai" "title" (T "projects_ai_ml") "short" (T "projects_ai_ml_short"))
-    (dict "key" "data" "title" (T "projects_data") "short" (T "projects_data_short"))
-    (dict "key" "software" "title" (T "projects_software") "short" (T "projects_software_short"))
+    (dict "key" "ai" "icon" "brain-circuit" "title" (T "projects_ai_ml") "short" (T "projects_ai_ml_short"))
+    (dict "key" "data" "icon" "database" "title" (T "projects_data") "short" (T "projects_data_short"))
+    (dict "key" "software" "icon" "code-xml" "title" (T "projects_software") "short" (T "projects_software_short"))
   }}
 
   <div class="project-tabs">
@@ -19,6 +19,7 @@
         {{ $items := where hugo.Data.projects "category" .key }}
         {{ if $items }}
         <label class="project-tab" for="tab-{{ .key }}" role="tab">
+          {{ partial "icon.html" (dict "name" .icon) }}
           <span class="project-tab-label-full">{{ .title }}</span>
           <span class="project-tab-label-short">{{ .short }}</span>
           <span class="project-group-count">{{ len $items }}</span>
@@ -36,34 +37,26 @@
           {{ range $items }}
             {{ $name := .name }}
             {{ $description := .desc }}
-            {{ $skills := .skills }}
+            {{ $results := .results }}
             {{ if $isEnglish }}
               {{ $name = .name_en }}
               {{ $description = .desc_en }}
-              {{ $skills = .skills_en | default .skills }}
+              {{ $results = .results_en | default .results }}
             {{ end }}
             <article class="project-entry">
               <div class="project-entry-head">
                 <span class="project-row-title">
-                  <a href="{{ with .url }}{{ . }}{{ else }}{{ relLangURL "/projects/" }}{{ end }}" target="_blank" rel="noopener">{{ $name }}</a>
+                  <a href="{{ with .url }}{{ . }}{{ else }}{{ relLangURL "/projects/" }}{{ end }}" target="_blank" rel="noopener">{{ $name }}{{ partial "icon.html" (dict "name" "external-link") }}</a>
                 </span>
+                {{ with .demo }}
                 <span class="project-entry-links">
-                  {{ with .url }}
-                  <a href="{{ . }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                  {{ end }}
-                  {{ with .demo }}
                   <a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ T "demo" }}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-external" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-                  {{ end }}
                 </span>
+                {{ end }}
               </div>
               <div class="project-entry-desc">{{ $description | markdownify }}</div>
-              {{ with $skills }}
-              <div class="project-skills">
-                <span class="project-skills-label">{{ T "skills_acquired" }}</span>
-                <ul class="project-skills-list">
-                  {{ range . }}<li>{{ . }}</li>{{ end }}
-                </ul>
-              </div>
+              {{ with $results }}
+              <p class="project-results"><strong>{{ T "results" }} : {{ . }}</strong></p>
               {{ end }}
               {{ with .tags }}
               <div class="project-tags">
