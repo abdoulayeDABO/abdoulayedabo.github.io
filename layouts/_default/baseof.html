@@ -19,6 +19,15 @@
     {{ if .Site.Params.favicon }}<link rel="icon" type="image/png" href="{{ .Site.Params.favicon }}">{{ end }}
   </head>
 
+  <!-- Google analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KLH76K5F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+
   <body>
     <a class="skip-link" href="#main-content">{{ T "main_content" }}</a>
     <div class="paper-container">
