@@ -36,55 +36,32 @@
   skills_en: ["Real-time streaming (Kafka)", "Distributed processing (Spark Streaming)", "XGBoost modelling", "Alerting (Grafana, email)", "Docker Compose orchestration"]
   tags: ["Kafka", "Spark Streaming", "XGBoost", "PostgreSQL", "Grafana", "Docker Compose"]
 
-- name: "Réseau de neurones à feedforward"
-  name_en: "Feedforward Neural Network"
-  url: "https://colab.research.google.com/drive/1nQG1k1LyWxwSyr8B2UxhrUqTgzc4gKIq?usp=sharing"
-  url_label: "Colab"
-  category: "ai"
-  icon: "network"
-  featured: false
-  short: "Réseau de neurones NumPy atteignant plus de 80 % de précision sur MNIST."
-  short_en: "A NumPy feedforward neural network achieving over 80% accuracy on MNIST."
-  desc: |
-    Implémentation simple d'un réseau de neurones à feedforward en Python avec NumPy. Le réseau peut résoudre différents problèmes de classification et de prédiction, avec **plus de 80 % de précision** sur le jeu de données MNIST.
-  desc_en: |
-    A simple implementation of a feedforward neural network using Python and NumPy. The network can solve multiple classification and prediction problems, achieving **over 80% accuracy** on the MNIST dataset.
-  results: "Plus de 80 % de précision sur MNIST"
-  results_en: "Over 80% accuracy on MNIST"
-  skills: ["Rétropropagation", "Calcul matriciel avec NumPy", "Descente de gradient", "Classification d'images"]
-  skills_en: ["Backpropagation", "NumPy matrix computation", "Gradient descent", "Image classification"]
-  tags: ["Python", "NumPy", "Neural Networks", "MNIST"]
-
-- name: "DocSim"
-  name_en: "DocSim"
-  url: "https://docsim.onrender.com/"
-  url_label: "Démo"
-  category: "ai"
-  icon: "git-compare"
-  featured: false
-  short: "Outil web qui détecte les similarités entre documents (texte, PDF, Markdown, DOCX) grâce au NLP."
-  short_en: "A web tool that detects similarities between documents (text, PDF, Markdown, DOCX) using NLP."
-  desc: |
-    Outil web de **comparaison de documents** (texte, PDF, Markdown et DOCX) permettant de détecter les similarités grâce à des algorithmes de NLP et de correspondance de texte.
-  desc_en: |
-    A web-based **document comparison** tool for text, PDF, Markdown, and DOCX files that detects similarities with NLP and text-matching algorithms.
-  skills: ["NLP et similarité textuelle", "Extraction de texte (PDF, DOCX)", "Développement d'application web", "Déploiement (Render)"]
-  skills_en: ["NLP and text similarity", "Text extraction (PDF, DOCX)", "Web application development", "Deployment (Render)"]
-  tags: ["NLP", "Python", "Web"]
-
-- name: "RAG serverless avec DuckDB"
-  name_en: "Serverless RAG with DuckDB"
-  url: "https://github.com/abdoulayeDABO/serveless_rag_with_DuckDB"
+- name: "Keba — assistant juridique sénégalais"
+  name_en: "Keba — Senegalese Legal Assistant"
+  url: "https://github.com/abdoulayeDABO/keba"
   url_label: "GitHub"
   category: "ai"
-  icon: "file-search"
+  icon: "scale"
+  featured: true
+  short: "Pipeline RAG documentaire pour le droit sénégalais et OHADA : recherche hybride BM25 + dense, citations vérifiées."
+  short_en: "Document RAG pipeline for Senegalese and OHADA law: hybrid BM25 + dense retrieval with verified citations."
   desc: |
-    Pipeline **RAG serverless avec DuckDB** : chargement de documents, découpage en fragments, génération d'embeddings BGE-M3 et recherche vectorielle sans serveur.
+    Prototype d'**assistant juridique** pour le droit sénégalais et le droit OHADA, conçu pour retrouver les bons articles dans un corpus fermé, répondre à partir de ces articles et signaler explicitement ses limites.
+
+    Pipeline complet : extraction page par page des PDF, nettoyage et séparation des sommaires ; découpage **prioritairement par article** avec conservation du code, de l'article, de la hiérarchie et des pages (articles longs redécoupés avec tiktoken, 700 tokens, chevauchement de 80) ; index **BM25** avec tokenisation et racinisation françaises ; embeddings multilingues **MiniLM** (384 dimensions) dans **Chroma** ; fusion des classements par **RRF** ; génération contrainte par des sources numérotées, vérification des citations `[n]` et refus explicite si les sources sont insuffisantes. API **FastAPI** (JSON/SSE), feedback SQLite et rate limiting ; frontend **Next.js** ; déploiement Docker Compose avec Nginx/HTTPS.
+
+    Limites assumées : le gain de l'hybride sur BM25 est une tendance favorable sur ce jeu, sans test statistique ; les 90 questions synthétiques ne remplacent pas une annotation humaine ; l'évaluation complète de la génération n'est pas finalisée. Le chat frontend actuel appelle Gemini directement, l'API RAG avec citations vérifiées existe séparément et son raccordement au flux SSE est la prochaine étape.
   desc_en: |
-    A **serverless RAG pipeline with DuckDB**: document loading, chunking, BGE-M3 embeddings, and serverless vector search.
-  skills: ["Embeddings (BGE-M3)", "Recherche vectorielle", "Découpage de documents (chunking)", "Architecture RAG serverless"]
-  skills_en: ["Embeddings (BGE-M3)", "Vector search", "Document chunking", "Serverless RAG architecture"]
-  tags: ["RAG", "DuckDB", "LLM", "Python"]
+    A **legal assistant** prototype for Senegalese and OHADA law, designed to find the right articles in a closed corpus, answer from those articles, and explicitly state its limits.
+
+    Full pipeline: page-by-page PDF extraction, cleaning and table-of-contents separation; **article-first chunking** preserving the code, article, hierarchy and pages (long articles re-chunked with tiktoken, 700 tokens, 80-token overlap); **BM25** index with French tokenization and stemming; **MiniLM** multilingual embeddings (384 dimensions) in **Chroma**; **RRF** rank fusion; generation constrained by numbered sources, `[n]` citation verification, and explicit refusal when sources are insufficient. **FastAPI** API (JSON/SSE), SQLite feedback and rate limiting; **Next.js** frontend; Docker Compose deployment with Nginx/HTTPS.
+
+    Stated limitations: the hybrid gain over BM25 is a favourable trend on this dataset, without statistical testing; the 90 synthetic questions do not replace human annotation; the full generation evaluation is not finalized. The current frontend chat calls Gemini directly; the RAG API with verified citations exists separately and wiring it to the SSE stream is the next step.
+  results: "6 codes · 3 257 chunks · 3 231 articles · Hit@5 86,7 % sur 120 questions (BM25 : 81,7 %) · MRR 0,671 · NDCG@5 0,715 · retrieval ~220 ms p50 à chaud · 109 tests backend"
+  results_en: "6 legal codes · 3,257 chunks · 3,231 articles · Hit@5 86.7% on 120 questions (BM25: 81.7%) · MRR 0.671 · NDCG@5 0.715 · ~220 ms p50 warm retrieval · 109 backend tests"
+  skills: ["Pipeline RAG documentaire", "Recherche hybride (BM25 + dense, RRF)", "Embeddings multilingues (MiniLM)", "Vérification des citations", "Évaluation du retrieval (Hit@5, MRR, NDCG)", "API FastAPI (JSON/SSE)", "Déploiement Docker Compose + Nginx"]
+  skills_en: ["Document RAG pipeline", "Hybrid retrieval (BM25 + dense, RRF)", "Multilingual embeddings (MiniLM)", "Citation verification", "Retrieval evaluation (Hit@5, MRR, NDCG)", "FastAPI API (JSON/SSE)", "Docker Compose + Nginx deployment"]
+  tags: ["Python", "FastAPI", "Next.js", "LangChain", "Chroma", "BM25", "Docker", "Nginx"]
 
 - name: "Prédiction des prix immobiliers"
   name_en: "House Price Prediction"
