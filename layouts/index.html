@@ -36,7 +36,7 @@
       <div class="column">
         <h2 class="column-title" id="featured-projects">{{ T "featured_projects" }}</h2>
         <div class="project-rows">
-          {{ range hugo.Data.projects }}
+          {{ range sort hugo.Data.projects "rank" }}
             {{ if .featured }}
             {{ $name := .name }}
             {{ $description := .short }}

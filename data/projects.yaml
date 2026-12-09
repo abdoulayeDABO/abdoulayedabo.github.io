@@ -3,6 +3,7 @@
   url: "https://github.com/abdoulayeDABO/customer-churn-prediction"
   url_label: "GitHub"
   category: "ai"
+  rank: 4
   icon: "user-minus"
   featured: true
   short: "Modèle ML expliqué avec SHAP et application Gradio."
@@ -22,6 +23,7 @@
   url: "https://github.com/abdoulayeDABO/realtime-fraud-detection-pipeline"
   url_label: "GitHub"
   category: "ai"
+  rank: 3
   icon: "shield-alert"
   featured: true
   short: "Kafka, Spark et XGBoost : détection de fraude avec alertes Grafana et e-mail."
@@ -41,6 +43,7 @@
   url: "https://github.com/abdoulayeDABO/keba"
   url_label: "GitHub"
   category: "ai"
+  rank: 1
   icon: "scale"
   featured: true
   short: "Pipeline RAG documentaire pour le droit sénégalais et OHADA : recherche hybride BM25 + dense, citations vérifiées."
@@ -68,6 +71,7 @@
   url: "https://github.com/abdoulayeDABO/house_price_prediction"
   url_label: "GitHub"
   category: "ai"
+  rank: 5
   icon: "house"
   desc: |
     Prédiction des prix immobiliers en Californie avec un **Random Forest Regressor** sur le jeu de données California Housing et une interface **Streamlit**.
@@ -82,6 +86,7 @@
   url: "https://github.com/abdoulayeDABO/nyc-taxi-lakehouse"
   url_label: "GitHub"
   category: "data"
+  rank: 2
   icon: "layers"
   featured: true
   short: "Lakehouse AWS (S3, Glue, Athena) : 48,7 M de trajets traités."
@@ -101,6 +106,7 @@
   url: "https://github.com/abdoulayeDABO/weather-data-pipeline-airflow"
   url_label: "GitHub"
   category: "data"
+  rank: 6
   icon: "cloud-sun"
   desc: |
     Pipeline de données orchestré par **Airflow** : une tâche planifiée interroge l'API **Open-Meteo** pour récupérer les prévisions horaires de Dakar (température, humidité, précipitations, vent) et charge les résultats dans **PostgreSQL**, le tout conteneurisé avec Docker Compose.
@@ -117,6 +123,7 @@
   url: "https://github.com/abdoulayeDABO/superstore-etl-postgres"
   url_label: "GitHub"
   category: "data"
+  rank: 7
   icon: "chart-column"
   desc: |
     Pipeline **ETL** en Python qui charge le jeu de données Superstore dans **PostgreSQL** (Docker), puis un tableau de bord interactif **Streamlit** transforme les données en indicateurs métier.
@@ -133,6 +140,7 @@
   url: "https://github.com/abdoulayeDABO/covid-19-data-analytics"
   url_label: "GitHub"
   category: "data"
+  rank: 8
   icon: "activity"
   desc: |
     Pipeline analytique de bout en bout pour le jeu de données COVID-19 de Kaggle : DuckDB comme entrepôt de données, dbt pour les transformations et Metabase pour la visualisation.
@@ -149,6 +157,7 @@
   url: "https://github.com/abdoulayeDABO/Full-stack-django-template"
   url_label: "GitHub"
   category: "software"
+  rank: 9
   icon: "layout-template"
   desc: |
     Template open source **full-stack basé sur Django** pour démarrer rapidement des applications web robustes : structure de projet prête à l'emploi, configuration de développement et bonnes pratiques pour gagner du temps sur chaque nouveau projet.

@@ -16,7 +16,7 @@
 
     <div class="project-tab-list" role="tablist" aria-label="{{ T "projects_groups" }}">
       {{ range $groups }}
-        {{ $items := where hugo.Data.projects "category" .key }}
+        {{ $items := sort (where hugo.Data.projects "category" .key) "rank" }}
         {{ if $items }}
         <label class="project-tab" for="tab-{{ .key }}" role="tab">
           {{ partial "icon.html" (dict "name" .icon) }}
@@ -30,7 +30,7 @@
 
     <div class="project-tab-panels">
       {{ range $groups }}
-        {{ $items := where hugo.Data.projects "category" .key }}
+        {{ $items := sort (where hugo.Data.projects "category" .key) "rank" }}
         {{ if $items }}
         <div class="project-tab-panel" id="panel-{{ .key }}" role="tabpanel">
           <div class="project-entries">
