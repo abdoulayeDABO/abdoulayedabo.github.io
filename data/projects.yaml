@@ -38,8 +38,8 @@
   skills_en: ["Real-time streaming (Kafka)", "Distributed processing (Spark Streaming)", "XGBoost modelling", "Alerting (Grafana, email)", "Docker Compose orchestration"]
   tags: ["Kafka", "Spark Streaming", "XGBoost", "PostgreSQL", "Grafana", "Docker Compose"]
 
-- name: "Keba — assistant juridique sénégalais"
-  name_en: "Keba — Senegalese Legal Assistant"
+- name: "Assistant RAG juridique"
+  name_en: "Legal RAG Assistant"
   url: "https://github.com/abdoulayeDABO/keba"
   url_label: "GitHub"
   category: "ai"
