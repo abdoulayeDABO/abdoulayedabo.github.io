@@ -12,8 +12,8 @@
     Projet ML `production-ready` : modèle de prédiction du churn sur le dataset Telco, seuil de décision économique, explications locales et globales avec **SHAP**, scoring de masse par CSV, tests **pytest**, Docker et application interactive **Gradio**.
   desc_en: |
     A `production-ready` ML project: customer churn prediction on the Telco dataset, an economic decision threshold, local and global explanations with **SHAP**, batch scoring from CSV, **pytest** tests, Docker, and an interactive **Gradio** app.
-  results: "Seuil de décision 0,36 · +204 € de gain net sur 10 clients test"
-  results_en: "Decision threshold 0.36 · +204 EUR net gain on 10 test clients"
+  results: "ROC-AUC 0,839 · PR-AUC 0,655 sur le test · seuil de décision 0,36 · +16 950 € de gain net vs absence d'action"
+  results_en: "Test ROC-AUC 0.839 · PR-AUC 0.655 · decision threshold 0.36 · +16,950 EUR net gain vs no action"
   skills: ["Ingénierie de features", "Seuil de décision économique", "Explicabilité (SHAP)", "Tests pytest", "Packaging Docker", "Application Gradio"]
   skills_en: ["Feature engineering", "Economic decision threshold", "Explainability (SHAP)", "pytest testing", "Docker packaging", "Gradio application"]
   tags: ["Scikit-learn", "SHAP", "Gradio", "Docker", "pytest", "uv"]
@@ -32,8 +32,8 @@
     Pipeline de streaming qui analyse les transactions bancaires en temps réel, prédit les transactions frauduleuses avec un modèle de machine learning, stocke les résultats dans PostgreSQL, les affiche dans Grafana et déclenche des alertes par e-mail.
   desc_en: |
     A streaming pipeline that analyzes banking transactions in real time, predicts fraudulent transactions with a machine-learning model, stores the results in PostgreSQL, displays them in Grafana, and triggers automated email alerts.
-  results: "5 transactions/s par défaut · 2 topics Kafka · rafraîchissement Grafana 5 s"
-  results_en: "5 transactions/s by default · 2 Kafka topics · Grafana refresh every 5s"
+  results: "AUC-PR 0,907 · AUC-ROC 0,984 · précision 0,952 · rappel 0,840 · 5 transactions/s · Grafana 5 s"
+  results_en: "AUC-PR 0.907 · ROC-AUC 0.984 · precision 0.952 · recall 0.840 · 5 transactions/s · Grafana 5s"
   skills: ["Streaming temps réel (Kafka)", "Traitement distribué (Spark Streaming)", "Modélisation XGBoost", "Alerting (Grafana, e-mail)", "Orchestration Docker Compose"]
   skills_en: ["Real-time streaming (Kafka)", "Distributed processing (Spark Streaming)", "XGBoost modelling", "Alerting (Grafana, email)", "Docker Compose orchestration"]
   tags: ["Kafka", "Spark Streaming", "XGBoost", "PostgreSQL", "Grafana", "Docker Compose"]
