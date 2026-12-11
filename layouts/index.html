@@ -40,15 +40,18 @@
             {{ if .featured }}
             {{ $name := .name }}
             {{ $description := .short }}
+            {{ $results := .home_results }}
             {{ if $isEnglish }}
               {{ $name = .name_en }}
               {{ $description = .short_en | default .desc_en }}
+              {{ $results = .home_results_en | default .home_results }}
             {{ end }}
             <div class="project-row">
               <span class="project-row-title">
                 <a href="{{ with .url }}{{ . }}{{ else }}{{ relLangURL "/projects/" }}{{ end }}" target="_blank" rel="noopener">{{ $name }}{{ partial "icon.html" (dict "name" "external-link") }}</a>
               </span>
               <span class="project-row-desc">{{ $description }}</span>
+              {{ with $results }}<span class="project-row-results">{{ . }}</span>{{ end }}
             </div>
             {{ end }}
           {{ end }}

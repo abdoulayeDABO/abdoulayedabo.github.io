@@ -46,22 +46,16 @@
   rank: 1
   icon: "scale"
   featured: true
-  short: "Pipeline RAG documentaire pour le droit sénégalais et OHADA : recherche hybride BM25 + dense, citations vérifiées."
-  short_en: "Document RAG pipeline for Senegalese and OHADA law: hybrid BM25 + dense retrieval with verified citations."
+  short: "Assistant juridique RAG pour le droit sénégalais et OHADA : recherche hybride et citations vérifiées."
+  short_en: "Legal RAG assistant for Senegalese and OHADA law: hybrid retrieval with verified citations."
   desc: |
-    Prototype d'**assistant juridique** pour le droit sénégalais et le droit OHADA, conçu pour retrouver les bons articles dans un corpus fermé, répondre à partir de ces articles et signaler explicitement ses limites.
-
-    Pipeline complet : extraction page par page des PDF, nettoyage et séparation des sommaires ; découpage **prioritairement par article** avec conservation du code, de l'article, de la hiérarchie et des pages (articles longs redécoupés avec tiktoken, 700 tokens, chevauchement de 80) ; index **BM25** avec tokenisation et racinisation françaises ; embeddings multilingues **MiniLM** (384 dimensions) dans **Chroma** ; fusion des classements par **RRF** ; génération contrainte par des sources numérotées, vérification des citations `[n]` et refus explicite si les sources sont insuffisantes. API **FastAPI** (JSON/SSE), feedback SQLite et rate limiting ; frontend **Next.js** ; déploiement Docker Compose avec Nginx/HTTPS.
-
-    Limites assumées : le gain de l'hybride sur BM25 est une tendance favorable sur ce jeu, sans test statistique ; les 90 questions synthétiques ne remplacent pas une annotation humaine ; l'évaluation complète de la génération n'est pas finalisée. Le chat frontend actuel appelle Gemini directement, l'API RAG avec citations vérifiées existe séparément et son raccordement au flux SSE est la prochaine étape.
+    Assistant RAG pour le droit sénégalais et OHADA : découpage par article, index **BM25** et embeddings **MiniLM** fusionnés par **RRF**, génération avec citations vérifiées `[n]` et refus si les sources manquent. API **FastAPI** (JSON/SSE), frontend **Next.js**, Docker Compose et Nginx/HTTPS. Limite : gain hybride non testé statistiquement.
   desc_en: |
-    A **legal assistant** prototype for Senegalese and OHADA law, designed to find the right articles in a closed corpus, answer from those articles, and explicitly state its limits.
-
-    Full pipeline: page-by-page PDF extraction, cleaning and table-of-contents separation; **article-first chunking** preserving the code, article, hierarchy and pages (long articles re-chunked with tiktoken, 700 tokens, 80-token overlap); **BM25** index with French tokenization and stemming; **MiniLM** multilingual embeddings (384 dimensions) in **Chroma**; **RRF** rank fusion; generation constrained by numbered sources, `[n]` citation verification, and explicit refusal when sources are insufficient. **FastAPI** API (JSON/SSE), SQLite feedback and rate limiting; **Next.js** frontend; Docker Compose deployment with Nginx/HTTPS.
-
-    Stated limitations: the hybrid gain over BM25 is a favourable trend on this dataset, without statistical testing; the 90 synthetic questions do not replace human annotation; the full generation evaluation is not finalized. The current frontend chat calls Gemini directly; the RAG API with verified citations exists separately and wiring it to the SSE stream is the next step.
+    Legal RAG assistant for Senegalese and OHADA law: article-first chunking, **BM25** index and **MiniLM** embeddings fused with **RRF**, citation-verified generation `[n]`, refusal when sources are missing. **FastAPI** API (JSON/SSE), **Next.js** frontend, Docker Compose and Nginx/HTTPS. Limitation: hybrid gain not statistically tested.
   results: "6 codes · 3 257 chunks · 3 231 articles · Hit@5 86,7 % sur 120 questions (BM25 : 81,7 %) · MRR 0,671 · NDCG@5 0,715 · retrieval ~220 ms p50 à chaud · 109 tests backend"
   results_en: "6 legal codes · 3,257 chunks · 3,231 articles · Hit@5 86.7% on 120 questions (BM25: 81.7%) · MRR 0.671 · NDCG@5 0.715 · ~220 ms p50 warm retrieval · 109 backend tests"
+  home_results: "Hit@5 86,7 % · MRR 0,671 · NDCG@5 0,715 · 6 codes · 3 257 chunks"
+  home_results_en: "Hit@5 86.7% · MRR 0.671 · NDCG@5 0.715 · 6 codes · 3,257 chunks"
   skills: ["Pipeline RAG documentaire", "Recherche hybride (BM25 + dense, RRF)", "Embeddings multilingues (MiniLM)", "Vérification des citations", "Évaluation du retrieval (Hit@5, MRR, NDCG)", "API FastAPI (JSON/SSE)", "Déploiement Docker Compose + Nginx"]
   skills_en: ["Document RAG pipeline", "Hybrid retrieval (BM25 + dense, RRF)", "Multilingual embeddings (MiniLM)", "Citation verification", "Retrieval evaluation (Hit@5, MRR, NDCG)", "FastAPI API (JSON/SSE)", "Docker Compose + Nginx deployment"]
   tags: ["Python", "FastAPI", "Next.js", "LangChain", "Chroma", "BM25", "Docker", "Nginx"]
