@@ -53,16 +53,16 @@
   short: "Assistant juridique RAG pour le droit sénégalais et OHADA : recherche hybride et citations vérifiées."
   short_en: "Legal RAG assistant for Senegalese and OHADA law: hybrid retrieval with verified citations."
   desc: |
-    Assistant RAG pour le droit sénégalais et OHADA : découpage par article, index **BM25** et embeddings **MiniLM** fusionnés par **RRF**, génération avec citations vérifiées `[n]` et refus si les sources manquent. API **FastAPI** (JSON/SSE), frontend **Next.js**, Docker Compose et Nginx/HTTPS. Limite : gain hybride non testé statistiquement.
+    Assistant RAG pour le droit sénégalais et OHADA : découpage par article, index **BM25** et embeddings **MiniLM** fusionnés par **RRF**, génération avec citations vérifiées `[n]` et refus si les sources manquent. API **FastAPI** (JSON/SSE), frontend **Next.js**, Docker Compose et Traefik. Limite : gain hybride non testé statistiquement.
   desc_en: |
-    Legal RAG assistant for Senegalese and OHADA law: article-first chunking, **BM25** index and **MiniLM** embeddings fused with **RRF**, citation-verified generation `[n]`, refusal when sources are missing. **FastAPI** API (JSON/SSE), **Next.js** frontend, Docker Compose and Nginx/HTTPS. Limitation: hybrid gain not statistically tested.
+    Legal RAG assistant for Senegalese and OHADA law: article-first chunking, **BM25** index and **MiniLM** embeddings fused with **RRF**, citation-verified generation `[n]`, refusal when sources are missing. **FastAPI** API (JSON/SSE), **Next.js** frontend, Docker Compose and Traefik. Limitation: hybrid gain not statistically tested.
   results: "6 codes | 3 257 chunks | 3 231 articles | Hit@5 86,7 % sur 100 questions synthétiques | MRR 0,671 | NDCG@5 0,715"
   results_en: "6 legal codes | 3,257 chunks | 3,231 articles | Hit@5 86.7% on 100 questions synthétiques | MRR 0.671 | NDCG@5 0.715"
   home_results: "Hit@5 86,7 % sur 100 questions synthétiques | MRR 0,671 | NDCG@5 0,715 | 6 codes | 3 257 chunks"
   home_results_en: "Hit@5 86.7% on 100 questions synthétiques | MRR 0.671 | NDCG@5 0.715 | 6 codes | 3,257 chunks"
-  skills: ["Pipeline RAG documentaire", "Recherche hybride (BM25 + dense, RRF)", "Embeddings multilingues (MiniLM)", "Vérification des citations", "Évaluation du retrieval (Hit@5, MRR, NDCG)", "API FastAPI (JSON/SSE)", "Déploiement Docker Compose + Nginx"]
-  skills_en: ["Document RAG pipeline", "Hybrid retrieval (BM25 + dense, RRF)", "Multilingual embeddings (MiniLM)", "Citation verification", "Retrieval evaluation (Hit@5, MRR, NDCG)", "FastAPI API (JSON/SSE)", "Docker Compose + Nginx deployment"]
-  tags: ["Python", "FastAPI", "Next.js", "LangChain", "Chroma", "BM25", "Docker", "Nginx"]
+  skills: ["Pipeline RAG documentaire", "Recherche hybride (BM25 + dense, RRF)", "Embeddings multilingues (MiniLM)", "Vérification des citations", "Évaluation du retrieval (Hit@5, MRR, NDCG)", "API FastAPI (JSON/SSE)", "Déploiement Docker Compose + Traefik"]
+  skills_en: ["Document RAG pipeline", "Hybrid retrieval (BM25 + dense, RRF)", "Multilingual embeddings (MiniLM)", "Citation verification", "Retrieval evaluation (Hit@5, MRR, NDCG)", "FastAPI API (JSON/SSE)", "Docker Compose + Traefik deployment"]
+  tags: ["Python", "FastAPI", "Next.js", "LangChain", "Chroma", "BM25", "Docker", "Traefik"]
 
 - name: "Prédiction des prix immobiliers"
   name_en: "House Price Prediction"
