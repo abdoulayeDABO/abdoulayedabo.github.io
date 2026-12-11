@@ -56,8 +56,8 @@
     Assistant RAG pour le droit sénégalais et OHADA : découpage par article, index **BM25** et embeddings **MiniLM** fusionnés par **RRF**, génération avec citations vérifiées `[n]` et refus si les sources manquent. API **FastAPI** (JSON/SSE), frontend **Next.js**, Docker Compose et Nginx/HTTPS. Limite : gain hybride non testé statistiquement.
   desc_en: |
     Legal RAG assistant for Senegalese and OHADA law: article-first chunking, **BM25** index and **MiniLM** embeddings fused with **RRF**, citation-verified generation `[n]`, refusal when sources are missing. **FastAPI** API (JSON/SSE), **Next.js** frontend, Docker Compose and Nginx/HTTPS. Limitation: hybrid gain not statistically tested.
-  results: "6 codes | 3 257 chunks | 3 231 articles | Hit@5 86,7 % sur 120 questions (30 curated + 90 synthétiques ; BM25 : 81,7 %) | MRR 0,671 | NDCG@5 0,715 | retrieval ~220 ms p50 à chaud | 109 tests backend"
-  results_en: "6 legal codes | 3,257 chunks | 3,231 articles | Hit@5 86.7% on 120 questions (30 curated + 90 synthetic; BM25: 81.7%) | MRR 0.671 | NDCG@5 0.715 | ~220 ms p50 warm retrieval | 109 backend tests"
+  results: "6 codes | 3 257 chunks | 3 231 articles | Hit@5 86,7 % sur 120 questions (30 curated + 90 synthétiques ; BM25 : 81,7 %) | MRR 0,671 | NDCG@5 0,715"
+  results_en: "6 legal codes | 3,257 chunks | 3,231 articles | Hit@5 86.7% on 120 questions (30 curated + 90 synthetic; BM25: 81.7%) | MRR 0.671 | NDCG@5 0.715"
   home_results: "Hit@5 86,7 % sur 120 questions | MRR 0,671 | NDCG@5 0,715 | 6 codes | 3 257 chunks"
   home_results_en: "Hit@5 86.7% on 120 questions | MRR 0.671 | NDCG@5 0.715 | 6 codes | 3,257 chunks"
   skills: ["Pipeline RAG documentaire", "Recherche hybride (BM25 + dense, RRF)", "Embeddings multilingues (MiniLM)", "Vérification des citations", "Évaluation du retrieval (Hit@5, MRR, NDCG)", "API FastAPI (JSON/SSE)", "Déploiement Docker Compose + Nginx"]
@@ -93,8 +93,8 @@
     Pipeline ELT de bout en bout sur AWS : ingestion des trajets de taxis jaunes de New York, nettoyage et contrôle qualité avec PySpark / AWS Glue, stockage Parquet sur S3 en architecture médaillon (Bronze → Silver → Gold), modèle en étoile (1 table de faits, 6 dimensions) exposé via Glue Data Catalog et Athena, visualisé dans QuickSight et orchestré chaque mois par EventBridge Scheduler + Step Functions. Évolution de mon premier projet d'analyse des taxis NYC (Spark + Superset en local).
   desc_en: |
     An end-to-end ELT pipeline on AWS: ingestion of New York yellow taxi trips, cleaning and quality checks with PySpark / AWS Glue, Parquet storage on S3 in a medallion architecture (Bronze → Silver → Gold), a star schema (1 fact table, 6 dimensions) exposed via Glue Data Catalog and Athena, visualized in QuickSight, and orchestrated monthly with EventBridge Scheduler + Step Functions. An evolution of my first NYC taxi analysis project (Spark + Superset locally).
-  results: "48,7 M de trajets ingérés · 44,2 M validés (90,66 % de rétention) · 12 mois · 0 écart Silver/Gold"
-  results_en: "48.7M trips ingested · 44.2M validated (90.66% retention) · 12 months · 0 Silver/Gold discrepancy"
+  results: "48,7 M de trajets ingérés | 44,2 M validés (90,66 % de rétention) | 12 mois | 0 écart Silver/Gold"
+  results_en: "48.7M trips ingested | 44.2M validated (90.66% retention) | 12 months | 0 Silver/Gold discrepancy"
   skills: ["Architecture médaillon (Bronze/Silver/Gold)", "Traitement distribué (PySpark, AWS Glue)", "Modélisation dimensionnelle (schéma en étoile)", "Contrôle qualité des données", "Idempotence et exécution incrémentale", "Orchestration (Step Functions, EventBridge)", "Requêtage SQL (Athena)", "BI (QuickSight)"]
   skills_en: ["Medallion architecture (Bronze/Silver/Gold)", "Distributed processing (PySpark, AWS Glue)", "Dimensional modelling (star schema)", "Data quality control", "Idempotency and incremental execution", "Orchestration (Step Functions, EventBridge)", "SQL querying (Athena)", "BI (QuickSight)"]
   tags: ["AWS", "S3", "Glue", "PySpark", "Athena", "QuickSight", "Parquet", "Step Functions"]
@@ -110,8 +110,8 @@
     Pipeline de données orchestré par **Airflow** : une tâche planifiée interroge l'API **Open-Meteo** pour récupérer les prévisions horaires de Dakar (température, humidité, précipitations, vent) et charge les résultats dans **PostgreSQL**, le tout conteneurisé avec Docker Compose.
   desc_en: |
     A data pipeline orchestrated with **Airflow**: a scheduled task calls the **Open-Meteo** API to fetch hourly forecasts for Dakar (temperature, humidity, precipitation, wind) and loads the results into **PostgreSQL**, all containerized with Docker Compose.
-  results: "96 mesures horaires agrégées en 1 ligne par jour · 4 variables · @daily · 2 retries · upsert idempotent"
-  results_en: "96 hourly measurements aggregated into 1 daily row · 4 variables · @daily · 2 retries · idempotent upsert"
+  results: "96 mesures horaires agrégées en 1 ligne par jour | 4 variables | @daily | 2 retries | upsert idempotent"
+  results_en: "96 hourly measurements aggregated into 1 daily row | 4 variables | @daily | 2 retries | idempotent upsert"
   skills: ["Orchestration de DAG (Airflow)", "Ingestion d'API REST", "Planification de tâches", "PostgreSQL sous Docker", "Configuration d'environnements"]
   skills_en: ["DAG orchestration (Airflow)", "REST API ingestion", "Task scheduling", "PostgreSQL with Docker", "Environment configuration"]
   tags: ["Airflow", "PostgreSQL", "Docker Compose", "Python", "API REST"]
@@ -127,8 +127,8 @@
     Pipeline **ETL** en Python qui charge le jeu de données Superstore dans **PostgreSQL** (Docker), puis un tableau de bord interactif **Streamlit** transforme les données en indicateurs métier.
   desc_en: |
     A Python **ETL pipeline** that loads the Superstore dataset into **PostgreSQL** (Docker), with an interactive **Streamlit** dashboard turning the data into business insights.
-  results: "9 994 lignes extraites · 9 993 chargées (99,99 %) · pipeline idempotent · 6 KPI"
-  results_en: "9,994 rows extracted · 9,993 loaded (99.99%) · idempotent pipeline · 6 KPIs"
+  results: "9 994 lignes extraites | 9 993 chargées (99,99 %) | pipeline idempotent | 6 KPI"
+  results_en: "9,994 rows extracted | 9,993 loaded (99.99%) | idempotent pipeline | 6 KPIs"
   skills: ["Conception d'un ETL (extract, transform, load)", "Chargement idempotent et transactionnel", "SQL d'agrégation", "PostgreSQL en Docker", "Tableaux de bord Streamlit", "Gestion de dépendances (uv)"]
   skills_en: ["ETL design (extract, transform, load)", "Idempotent transactional loading", "SQL aggregation", "PostgreSQL in Docker", "Streamlit dashboards", "Dependency management (uv)"]
   tags: ["Python", "pandas", "PostgreSQL", "SQLAlchemy", "Streamlit", "Docker"]
@@ -144,8 +144,8 @@
     Pipeline analytique de bout en bout pour le jeu de données COVID-19 de Kaggle : DuckDB comme entrepôt de données, dbt pour les transformations et Metabase pour la visualisation.
   desc_en: |
     An end-to-end analytics pipeline for the Kaggle COVID-19 dataset: DuckDB as the data warehouse, dbt for transformations, and Metabase for visualization.
-  results: "4 modèles dbt · 1 seed · 2 dimensions · 1 table de faits · 22/01/2020 → 27/07/2020"
-  results_en: "4 dbt models · 1 seed · 2 dimensions · 1 fact table · 22/01/2020 → 27/07/2020"
+  results: "4 modèles dbt | 1 seed | 2 dimensions | 1 table de faits | 22/01/2020 → 27/07/2020"
+  results_en: "4 dbt models | 1 seed | 2 dimensions | 1 fact table | 22/01/2020 → 27/07/2020"
   skills: ["Modélisation dbt (staging → marts)", "Tests de données (dbt test)", "Modèle en étoile (dimensions et faits)", "Entrepôt DuckDB", "Tableaux de bord Metabase"]
   skills_en: ["dbt modelling (staging → marts)", "Data testing (dbt test)", "Star schema (dimensions and facts)", "DuckDB warehouse", "Metabase dashboards"]
   tags: ["dbt", "DuckDB", "Metabase", "Data Engineering"]
