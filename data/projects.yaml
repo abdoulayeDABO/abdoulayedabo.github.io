@@ -6,16 +6,16 @@
   rank: 2
   icon: "network"
   featured: true
-  short: "Pipeline ALS (PySpark, MLflow, Docker) : baseline 1,07 → CV 3-fold 0,88 (RMSE -18 %) et API REST temps réel sans Spark."
-  short_en: "ALS pipeline (PySpark, MLflow, Docker): baseline 1.07 → 3-fold CV 0.88 (RMSE -18%) and real-time REST API without Spark."
+  short: "Pipeline ALS (PySpark, MLflow, Docker) : test RMSE 0,882 après validation croisée 3-fold (surapprentissage train/test réduit de 0,31 à 0,16)."
+  short_en: "ALS pipeline (PySpark, MLflow, Docker): test RMSE 0.882 after 3-fold cross-validation (train/test overfitting reduced from 0.31 to 0.16)."
   desc: |
-    Pipeline complet de recommandation par filtrage collaboratif **ALS** (Apache Spark MLlib) sur MovieLens : split 80/20 reproductible, baseline puis optimisation par **validation croisée 3-fold** sur `rank` et `regParam` (RMSE test de 1,07 à 0,88, soit -18 %). Suivi des expériences et versioning des modèles dans **MLflow Model Registry** avec promotion par alias `current` et snapshots datés. Extraction des facteurs latents (`U`, `V`) en **NumPy**, encapsulés dans un modèle `pyfunc` et exposés via une **API REST** conteneurisée avec **Docker Compose** (gestion du cold start incluse).
+    Pipeline complet de recommandation par filtrage collaboratif **ALS** (Apache Spark MLlib) sur MovieLens : split 80/20 reproductible et optimisation par **validation croisée 3-fold** sur `rank` et `regParam`, atteignant un **test RMSE de 0,882** et réduisant le surapprentissage train/test de 0,31 à 0,16. Suivi des expériences et versioning des modèles dans **MLflow Model Registry** avec promotion par alias `current` et snapshots datés. Extraction des facteurs latents (`U`, `V`) en **NumPy**, encapsulés dans un modèle `pyfunc` et exposés via une **API REST** conteneurisée avec **Docker Compose**, sans Spark à l'inférence (gestion du cold start incluse).
   desc_en: |
-    A complete **ALS** collaborative-filtering recommender pipeline (Apache Spark MLlib) on MovieLens: reproducible 80/20 split, baseline then **3-fold cross-validation** tuning over `rank` and `regParam` (test RMSE from 1.07 to 0.88, i.e. -18%). Experiment tracking and model versioning with **MLflow Model Registry**, promoting the best model through the `current` alias with dated snapshots for rollback. Latent factor matrices (`U`, `V`) exported to **NumPy**, wrapped in a `pyfunc` model and served through a **REST API** containerized with **Docker Compose** (cold-start handling included).
-  results: "Baseline 1,07 → validation croisée 3-fold 0,88 (-18 %) | API REST temps réel sans Spark | MLflow Model Registry (alias current)"
-  results_en: "Baseline 1.07 → 3-fold cross-validation 0.88 (-18%) | real-time REST API without Spark | MLflow Model Registry (current alias)"
-  home_results: "Baseline 1,07 → validation croisée 3-fold 0,88 (-18 %) | API REST temps réel sans Spark | MLflow Model Registry"
-  home_results_en: "Baseline 1.07 → 3-fold cross-validation 0.88 (-18%) | real-time REST API without Spark | MLflow Model Registry"
+    A complete **ALS** collaborative-filtering recommender pipeline (Apache Spark MLlib) on MovieLens: reproducible 80/20 split and **3-fold cross-validation** tuning over `rank` and `regParam`, reaching a **test RMSE of 0.882** and reducing train/test overfitting from 0.31 to 0.16. Experiment tracking and model versioning with **MLflow Model Registry**, promoting the best model through the `current` alias with dated snapshots for rollback. Latent factor matrices (`U`, `V`) exported to **NumPy**, wrapped in a `pyfunc` model and served through a **REST API** containerized with **Docker Compose**, without Spark at inference (cold-start handling included).
+  results: "Test RMSE 0,882 | surapprentissage train/test réduit de 0,31 à 0,16 | API REST sans Spark à l'inférence | MLflow Model Registry"
+  results_en: "Test RMSE 0.882 | train/test overfitting reduced from 0.31 to 0.16 | REST API without Spark at inference | MLflow Model Registry"
+  home_results: "MLflow Model Registry | API REST sans Spark à l'inférence"
+  home_results_en: "MLflow Model Registry | REST API without Spark at inference"
   skills: ["Filtrage collaboratif (ALS, Spark MLlib)", "Validation croisée et réglage d'hyperparamètres", "Suivi d'expériences et Model Registry (MLflow)", "Export de facteurs latents (NumPy)", "API REST de serving temps réel", "Déploiement Docker Compose", "Gestion du cold start"]
   skills_en: ["Collaborative filtering (ALS, Spark MLlib)", "Cross-validation and hyperparameter tuning", "Experiment tracking and Model Registry (MLflow)", "Latent factor export (NumPy)", "Real-time serving REST API", "Docker Compose deployment", "Cold-start handling"]
   tags: ["PySpark", "MLlib", "MLflow", "NumPy", "Pandas", "Docker", "REST API"]
