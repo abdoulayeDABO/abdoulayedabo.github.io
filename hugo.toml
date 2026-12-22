@@ -27,6 +27,7 @@ disableKinds = ["taxonomy", "taxonomyTerm"]
 
 [params]
   name      = "Abdoulaye DABO"
+  short_name = "DABO"
   copyright_name = "Abdoulaye DABO"
   github    = "https://github.com/abdoulayeDABO"
   linkedin  = "https://www.linkedin.com/in/abdoulaye-dabo-39625023a"

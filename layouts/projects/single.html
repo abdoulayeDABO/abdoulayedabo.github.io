@@ -1,74 +1,37 @@
 {{ define "main" }}
 {{ $isEnglish := eq .Site.Language.Lang "en" }}
-  <h1 class="page-title">{{ .Title }}</h1>
-  <div class="page-intro">{{ .Content }}</div>
+{{ $slug := .Params.project }}
+{{ $project := false }}
+{{ with where hugo.Data.projects "slug" $slug }}
+  {{ if . }}{{ $project = index . 0 }}{{ end }}
+{{ end }}
+{{ $githubURL := .Params.github }}
+{{ if and (not $githubURL) $project }}{{ $githubURL = $project.url }}{{ end }}
 
-  {{ $groups := slice
-    (dict "key" "ai" "icon" "brain-circuit" "title" (T "projects_ai_ml") "short" (T "projects_ai_ml_short"))
-    (dict "key" "data" "icon" "database" "title" (T "projects_data") "short" (T "projects_data_short"))
-    (dict "key" "software" "icon" "code-xml" "title" (T "projects_software") "short" (T "projects_software_short"))
-  }}
+<article class="project-article">
+  <a class="project-back" href="{{ relLangURL "/projects/" }}">
+    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    <span>{{ T "all_projects" }}</span>
+  </a>
 
-  <div class="project-tabs">
-    {{ range $index, $group := $groups }}
-    <input class="project-tab-input" type="radio" name="projects-tab" id="tab-{{ $group.key }}"{{ if eq $index 0 }} checked{{ end }}>
-    {{ end }}
+  <header class="project-article-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="project-article-lede">{{ . }}</p>{{ end }}
+  </header>
 
-    <div class="project-tab-list" role="tablist" aria-label="{{ T "projects_groups" }}">
-      {{ range $groups }}
-        {{ $items := sort (where hugo.Data.projects "category" .key) "rank" }}
-        {{ if $items }}
-        <label class="project-tab" for="tab-{{ .key }}" role="tab">
-          {{ partial "icon.html" (dict "name" .icon) }}
-          <span class="project-tab-label-full">{{ .title }}</span>
-          <span class="project-tab-label-short">{{ .short }}</span>
-          <span class="project-group-count">{{ len $items }}</span>
-        </label>
-        {{ end }}
-      {{ end }}
-    </div>
+  <hr>
 
-    <div class="project-tab-panels">
-      {{ range $groups }}
-        {{ $items := sort (where hugo.Data.projects "category" .key) "rank" }}
-        {{ if $items }}
-        <div class="project-tab-panel" id="panel-{{ .key }}" role="tabpanel">
-          <div class="project-entries">
-          {{ range $items }}
-            {{ $name := .name }}
-            {{ $description := .desc }}
-            {{ $results := .results }}
-            {{ if $isEnglish }}
-              {{ $name = .name_en }}
-              {{ $description = .desc_en }}
-              {{ $results = .results_en | default .results }}
-            {{ end }}
-            <article class="project-entry">
-              <div class="project-entry-head">
-                <span class="project-row-title">
-                  <a href="{{ with .url }}{{ . }}{{ else }}{{ relLangURL "/projects/" }}{{ end }}" target="_blank" rel="noopener">{{ $name }}{{ partial "icon.html" (dict "name" "external-link") }}</a>
-                </span>
-                {{ with .demo }}
-                <span class="project-entry-links">
-                  <a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ T "demo" }}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-external" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-                </span>
-                {{ end }}
-              </div>
-              <div class="project-entry-desc">{{ $description | markdownify }}</div>
-              {{ with $results }}
-              <p class="project-results"><strong>{{ T "results" }} : {{ . }}</strong></p>
-              {{ end }}
-              {{ with .tags }}
-              <div class="project-tags">
-                {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
-              </div>
-              {{ end }}
-            </article>
-          {{ end }}
-          </div>
-        </div>
-        {{ end }}
-      {{ end }}
-    </div>
+  <div class="project-article-body">
+    {{ .Content }}
   </div>
+
+  {{ with $githubURL }}
+  <div class="project-github-footer">
+    <a class="project-github-link" href="{{ . }}" target="_blank" rel="noopener">
+      <i class="fab fa-github" aria-hidden="true"></i>
+      <span>{{ T "project_github" }}</span>
+    </a>
+  </div>
+  {{ end }}
+</article>
 {{ end }}

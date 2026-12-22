@@ -1,5 +1,8 @@
 - name: "Système de recommandation de films (ALS)"
   name_en: "Movie Recommendation System (ALS)"
+  slug: "als-recommender"
+  data: "MovieLens ml-latest-small — 100 836 notes, 610 utilisateurs, 9 742 films"
+  data_en: "MovieLens ml-latest-small — 100,836 ratings, 610 users, 9,742 movies"
   url: "https://github.com/abdoulayeDABO/movielens-als-recommender"
   url_label: "GitHub"
   category: "ai"
@@ -22,6 +25,9 @@
 
 - name: "Prédiction du churn client expliquée par SHAP"
   name_en: "Customer Churn Prediction with SHAP"
+  slug: "churn-prediction"
+  data: "Telco Customer Churn (Kaggle) — clients, contrat, services et facturation"
+  data_en: "Telco Customer Churn (Kaggle) — customers, contracts, services and billing"
   url: "https://github.com/abdoulayeDABO/customer-churn-prediction"
   url_label: "GitHub"
   category: "ai"
@@ -44,6 +50,9 @@
 
 - name: "Pipeline de détection de fraude en temps réel"
   name_en: "Real-Time Fraud Detection Pipeline"
+  slug: "fraud-detection-pipeline"
+  data: "Transactions bancaires diffusées en continu (Kafka, 5 transactions/s)"
+  data_en: "Banking transactions streamed in real time (Kafka, 5 transactions/s)"
   url: "https://github.com/abdoulayeDABO/realtime-fraud-detection-pipeline"
   url_label: "GitHub"
   category: "ai"
@@ -66,6 +75,9 @@
 
 - name: "Assistant RAG juridique"
   name_en: "Legal RAG Assistant"
+  slug: "keba"
+  data: "Droit sénégalais et OHADA — 6 codes, 3 257 chunks, 3 231 articles"
+  data_en: "Senegalese and OHADA law — 6 legal codes, 3,257 chunks, 3,231 articles"
   url: "https://github.com/abdoulayeDABO/keba"
   url_label: "GitHub"
   category: "ai"
@@ -88,6 +100,9 @@
 
 - name: "Prédiction des prix immobiliers"
   name_en: "House Price Prediction"
+  slug: "house-price-prediction"
+  data: "California Housing (recensement 1990) — 9 variables explicatives"
+  data_en: "California Housing (1990 census) — 9 explanatory variables"
   url: "https://github.com/abdoulayeDABO/house_price_prediction"
   url_label: "GitHub"
   category: "ai"
@@ -103,6 +118,9 @@
 
 - name: "NYC Taxi Lakehouse"
   name_en: "NYC Taxi Lakehouse"
+  slug: "nyc-taxi-lakehouse"
+  data: "NYC TLC Yellow Taxi — 12 mois de 2025, 48,7 M de trajets bruts"
+  data_en: "NYC TLC Yellow Taxi — 12 months of 2025, 48.7M raw trips"
   url: "https://github.com/abdoulayeDABO/nyc-taxi-lakehouse"
   url_label: "GitHub"
   category: "data"
@@ -123,6 +141,9 @@
 
 - name: "Pipeline météo orchestré avec Airflow"
   name_en: "Weather Data Pipeline with Airflow"
+  slug: "weather-data-pipeline"
+  data: "API Open-Meteo — prévisions horaires de Dakar, 4 variables"
+  data_en: "Open-Meteo API — hourly forecasts for Dakar, 4 variables"
   url: "https://github.com/abdoulayeDABO/weather-data-pipeline-airflow"
   url_label: "GitHub"
   category: "data"
@@ -140,6 +161,9 @@
 
 - name: "ETL Superstore vers PostgreSQL"
   name_en: "Superstore ETL to PostgreSQL"
+  slug: "superstore-etl"
+  data: "Sample Superstore (Kaggle) — 9 994 lignes, commandes de 2014 à 2017"
+  data_en: "Sample Superstore (Kaggle) — 9,994 rows, orders from 2014 to 2017"
   url: "https://github.com/abdoulayeDABO/superstore-etl-postgres"
   url_label: "GitHub"
   category: "data"
@@ -157,6 +181,9 @@
 
 - name: "Analyse des données COVID-19"
   name_en: "COVID-19 Data Analytics"
+  slug: "covid-19-analytics"
+  data: "Kaggle Corona Virus Report — cas quotidiens par pays, 22/01/2020 → 27/07/2020"
+  data_en: "Kaggle Corona Virus Report — daily cases by country, 22 Jan 2020 → 27 Jul 2020"
   url: "https://github.com/abdoulayeDABO/covid-19-data-analytics"
   url_label: "GitHub"
   category: "data"
@@ -174,6 +201,9 @@
 
 - name: "Full-stack Django Template"
   name_en: "Full-stack Django Template"
+  slug: "django-template"
+  data: "Template open source réutilisable — aucune donnée métier"
+  data_en: "Reusable open-source template — no business data"
   url: "https://github.com/abdoulayeDABO/Full-stack-django-template"
   url_label: "GitHub"
   category: "software"
