@@ -55,6 +55,12 @@
               {{ range .Translations }}
               <a class="language-switch" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
               {{ end }}
+              {{ with .Site.Params.cv }}
+              <a class="site-cv" href="{{ . | relURL }}" aria-label="{{ T "cv" }}">
+                <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                <span>{{ T "cv" }}</span>
+              </a>
+              {{ end }}
             </div>
           </div>
         </div>

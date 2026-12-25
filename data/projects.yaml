@@ -23,6 +23,32 @@
   skills_en: ["Collaborative filtering (ALS, Spark MLlib)", "Cross-validation and hyperparameter tuning", "Experiment tracking and Model Registry (MLflow)", "Latent factor export (NumPy)", "Real-time serving REST API", "Docker Compose deployment", "Cold-start handling"]
   tags: ["PySpark", "MLlib", "MLflow", "NumPy", "Pandas", "Docker", "REST API"]
 
+- name: "Segmentation de polypes colorectaux (U-Net vs ResNet34-UNet++)"
+  name_en: "Colorectal Polyp Segmentation (U-Net vs ResNet34-UNet++)"
+  slug: "polyp-segmentation"
+  data: "Kvasir-SEG (coloscopie) — 1 000 images : 700 train, 150 validation, 150 test"
+  data_en: "Kvasir-SEG (colonoscopy) — 1,000 images: 700 train, 150 validation, 150 test"
+  url: "https://github.com/abdoulayeDABO/unet-vs-resunetpp-polyp-segmentation"
+  url_label: "GitHub"
+  demo: "https://huggingface.co/spaces/layeda/polyp-segmentation"
+  category: "ai"
+  rank: 3
+  icon: "git-compare"
+  featured: true
+  short: "Comparaison U-Net (from scratch) vs ResNet34-UNet++ (ImageNet) : Dice test 0,866 sur Kvasir-SEG et démo Gradio."
+  short_en: "U-Net (from scratch) vs ResNet34-UNet++ (ImageNet): 0.866 test Dice on Kvasir-SEG and a Gradio demo."
+  desc: |
+    Étude comparative de **U-Net** entraîné *from scratch* et de **ResNet34-UNet++** pré-entraîné sur ImageNet pour la segmentation binaire de polypes colorectaux sur **Kvasir-SEG** (700 / 150 / 150 images). Entraînement avec loss **BCE + Dice**, augmentations, early stopping et suivi des métriques **Dice / IoU**. Le meilleur modèle (ResNet34-UNet++, 50 % des données) atteint un **Dice de test de 0,866** contre 0,768 pour U-Net ; modèle publié sur le Hugging Face Hub et démo interactive **Gradio** en ligne.
+  desc_en: |
+    A comparative study of **U-Net** trained *from scratch* and **ResNet34-UNet++** pretrained on ImageNet for binary colorectal polyp segmentation on **Kvasir-SEG** (700 / 150 / 150 images). Training uses **BCE + Dice** loss, augmentations, early stopping and **Dice / IoU** tracking. The best model (ResNet34-UNet++, 50% of the data) reaches a **0.866 test Dice** vs 0.768 for U-Net; the model is published on the Hugging Face Hub with an interactive **Gradio** demo.
+  results: "Dice test 0,866 (ResNet34-UNet++) vs 0,768 (U-Net) à 50 % des données | Dice 0,856 sur 100 % | démo Gradio en ligne"
+  results_en: "Test Dice 0.866 (ResNet34-UNet++) vs 0.768 (U-Net) at 50% of the data | Dice 0.856 at 100% | live Gradio demo"
+  home_results: "Dice test 0,866 vs 0,768 (U-Net) | démo Gradio en ligne"
+  home_results_en: "Test Dice 0.866 vs 0.768 (U-Net) | live Gradio demo"
+  skills: ["Segmentation d'images médicales", "U-Net et ResNet34-UNet++", "Transfert d'apprentissage (ImageNet)", "Perte BCE + Dice", "Augmentation de données", "Early stopping et évaluation Dice / IoU", "Déploiement Hugging Face Spaces (Gradio)", "PyTorch / Segmentation Models PyTorch"]
+  skills_en: ["Medical image segmentation", "U-Net and ResNet34-UNet++", "Transfer learning (ImageNet)", "BCE + Dice loss", "Data augmentation", "Early stopping and Dice / IoU evaluation", "Hugging Face Spaces deployment (Gradio)", "PyTorch / Segmentation Models PyTorch"]
+  tags: ["PyTorch", "U-Net", "ResNet34-UNet++", "Segmentation", "Gradio", "Hugging Face"]
+
 - name: "Prédiction du churn client expliquée par SHAP"
   name_en: "Customer Churn Prediction with SHAP"
   slug: "churn-prediction"
@@ -97,24 +123,6 @@
   skills: ["Pipeline RAG documentaire", "Recherche hybride (BM25 + dense, RRF)", "Embeddings multilingues (MiniLM)", "Vérification des citations", "Évaluation du retrieval (Hit@5, MRR, NDCG)", "API FastAPI (JSON/SSE)", "Déploiement Docker Compose + Traefik"]
   skills_en: ["Document RAG pipeline", "Hybrid retrieval (BM25 + dense, RRF)", "Multilingual embeddings (MiniLM)", "Citation verification", "Retrieval evaluation (Hit@5, MRR, NDCG)", "FastAPI API (JSON/SSE)", "Docker Compose + Traefik deployment"]
   tags: ["Python", "FastAPI", "Next.js", "LangChain", "Chroma", "BM25", "Docker", "Traefik"]
-
-- name: "Prédiction des prix immobiliers"
-  name_en: "House Price Prediction"
-  slug: "house-price-prediction"
-  data: "California Housing (recensement 1990) — 9 variables explicatives"
-  data_en: "California Housing (1990 census) — 9 explanatory variables"
-  url: "https://github.com/abdoulayeDABO/house_price_prediction"
-  url_label: "GitHub"
-  category: "ai"
-  rank: 6
-  icon: "house"
-  desc: |
-    Prédiction des prix immobiliers en Californie avec un **Random Forest Regressor** sur le jeu de données California Housing et une interface **Streamlit**.
-  desc_en: |
-    House-price prediction in California with a **Random Forest Regressor** trained on the California Housing dataset and a **Streamlit** interface.
-  skills: ["Régression (Random Forest)", "Évaluation de modèles", "Ingénierie de features", "Interface Streamlit"]
-  skills_en: ["Regression (Random Forest)", "Model evaluation", "Feature engineering", "Streamlit interface"]
-  tags: ["Python", "Scikit-learn", "Machine Learning", "Streamlit"]
 
 - name: "NYC Taxi Lakehouse"
   name_en: "NYC Taxi Lakehouse"

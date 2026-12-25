@@ -188,6 +188,9 @@ summary:focus-visible {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background-color: var(--bg);
 }
 
@@ -283,10 +286,32 @@ summary:focus-visible {
 }
 
 .language-switch:hover,
-.language-switch:focus-visible {
+.language-switch:focus-visible,
+.site-cv:hover,
+.site-cv:focus-visible {
   border-color: var(--accent-hover);
   color: var(--accent-hover);
   text-decoration: underline;
+}
+
+.site-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.site-cv i {
+  font-size: 13px;
 }
 
 .nav-toggle {
@@ -1505,7 +1530,8 @@ summary:focus-visible {
 }
 
 .site-brand:visited,
-.language-switch:visited {
+.language-switch:visited,
+.site-cv:visited {
   color: var(--text);
 }
 
@@ -1543,13 +1569,10 @@ summary:focus-visible {
 
   .site-header__inner {
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 10px;
     padding-top: 20px;
     padding-bottom: 14px;
-  }
-
-  .site-brand {
-    font-size: clamp(19px, 4.2vw, 21px);
   }
 
   .nav-toggle {
@@ -1589,6 +1612,7 @@ summary:focus-visible {
 
   .site-actions {
     justify-content: flex-start;
+    gap: 6px;
   }
 
   .page-content .wrapper {
